@@ -13,36 +13,39 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body>
-  <!-- Studio Shutter Intro Loader -->
-  <div class="page-loader" id="pageLoader" role="status" aria-live="polite" aria-label="Memuat etalase FNATIX ID">
-    <div class="loader-flash" id="loaderFlash" aria-hidden="true"></div>
+  <!-- Sleek Studio Intro Loader -->
+  <div class="page-loader" id="pageLoader" role="status" aria-label="Memuat etalase FNATIX ID">
     <div class="loader-inner">
       <div class="loader-ring-wrap">
-        <svg class="loader-ring loader-ring-outer" width="128" height="128" viewBox="0 0 128 128" fill="none" aria-hidden="true">
-          <circle cx="64" cy="64" r="54" stroke="rgba(56,198,255,0.2)" stroke-width="6"></circle>
-          <circle cx="64" cy="64" r="54" stroke="#38C6FF" stroke-width="6.5" stroke-dasharray="95 45 32 45" stroke-linecap="round"></circle>
-          <circle cx="64" cy="10" r="6.5" fill="#FF785A"></circle>
+        <svg class="loader-ring" width="108" height="108" viewBox="0 0 108 108" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="loaderArcGrad" x1="12" y1="12" x2="96" y2="96" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#38C6FF" />
+              <stop offset="100%" stop-color="#0068D6" />
+            </linearGradient>
+          </defs>
+          <circle cx="54" cy="54" r="48" stroke="rgba(244,250,255,0.12)" stroke-width="2"></circle>
+          <circle cx="54" cy="54" r="48" stroke="url(#loaderArcGrad)" stroke-width="3" stroke-dasharray="92 220" stroke-linecap="round"></circle>
         </svg>
-        <svg class="loader-ring loader-ring-inner" width="96" height="96" viewBox="0 0 96 96" fill="none" aria-hidden="true">
-          <circle cx="48" cy="48" r="40" stroke="#FFE047" stroke-width="5" stroke-dasharray="60 32 22 32" stroke-linecap="round"></circle>
-        </svg>
-        <img
-          src="https://cdn.lynkid.my.id/profile/17-11-2026/1794862962269_6806366.webp?width=180&quality=90"
-          alt="Logo FNATIX ID"
-          width="58"
-          height="58"
-          class="loader-avatar"
-        >
+        <div class="loader-avatar-frame">
+          <img
+            src="https://cdn.lynkid.my.id/profile/17-11-2026/1794862962269_6806366.webp?width=180&quality=90"
+            alt="Logo FNATIX ID"
+            width="50"
+            height="50"
+            class="loader-avatar"
+          >
+        </div>
       </div>
       <div class="loader-brand">FNATIX ID</div>
       <div class="loader-bar-track" aria-hidden="true">
         <div class="loader-bar-fill" id="loaderBar"></div>
       </div>
       <div class="loader-meta">
-        <span>Menyiapkan etalase...</span>
+        <span>Etalase Produk Digital</span>
         <span class="loader-percent" id="loaderPercent">0%</span>
       </div>
     </div>
@@ -94,10 +97,10 @@
           href="https://instagram.com/fnatix.id"
           target="_blank"
           rel="noopener noreferrer"
-          class="header-ig-link"
+          class="btn btn-glass btn-header"
           aria-label="Instagram FNATIX ID"
         >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
             <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
             <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
@@ -108,7 +111,7 @@
           href="https://lynk.id/fnatyx"
           target="_blank"
           rel="noopener noreferrer"
-          class="btn btn-yellow btn-pill"
+          class="btn btn-primary btn-header"
         >
           Buka Lynk.id
         </a>
@@ -132,8 +135,8 @@
         <a href="#info-malaysia" class="mobile-link js-scroll-link">Info Bayar Luar Negeri (QRIS &amp; PayPal)</a>
         <a href="#etalase" class="mobile-link js-scroll-link">Etalase Produk (5)</a>
         <div class="mobile-cta-row">
-          <a href="https://instagram.com/fnatix.id" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Instagram</a>
-          <a href="https://lynk.id/fnatyx" target="_blank" rel="noopener noreferrer" class="btn btn-yellow">Buka Lynk.id</a>
+          <a href="https://instagram.com/fnatix.id" target="_blank" rel="noopener noreferrer" class="btn btn-glass">Instagram</a>
+          <a href="https://lynk.id/fnatyx" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Buka Lynk.id</a>
         </div>
       </nav>
     </div>
@@ -155,10 +158,10 @@
         </p>
 
         <div class="hero-cta js-hero-fade">
-          <a href="#etalase" class="btn btn-yellow btn-lg js-scroll-link">
+          <a href="#etalase" class="btn btn-primary js-scroll-link">
             Pilih Produk Sekarang
           </a>
-          <a href="https://lynk.id/fnatyx/3xm99lenr13w" target="_blank" rel="noopener noreferrer" class="btn btn-cyan btn-lg">
+          <a href="https://lynk.id/fnatyx/3xm99lenr13w" target="_blank" rel="noopener noreferrer" class="btn btn-glass">
             Paket 3-in-1 (Rp 80.000)
           </a>
         </div>
@@ -191,7 +194,7 @@
             href="https://lynk.id/fnatyx"
             target="_blank"
             rel="noopener noreferrer"
-            class="btn btn-coral btn-sm malaysia-btn"
+            class="btn btn-glass malaysia-btn"
           >
             Bayar via QRIS
           </a>
@@ -215,7 +218,7 @@
             href="https://instagram.com/fnatix.id"
             target="_blank"
             rel="noopener noreferrer"
-            class="btn btn-cyan btn-sm malaysia-btn"
+            class="btn btn-glass malaysia-btn"
           >
             DM @fnatix.id for PayPal
           </a>
@@ -255,7 +258,7 @@
         <div class="empty-state" id="emptyState" hidden>
           <h3>Belum ada produk di kategori ini</h3>
           <p>Tampilkan kembali semua produk di etalase FNATIX ID.</p>
-          <button type="button" class="btn btn-yellow" id="resetFilterBtn">
+          <button type="button" class="btn btn-primary" id="resetFilterBtn">
             Lihat Semua Produk
           </button>
         </div>
@@ -273,10 +276,10 @@
             </p>
           </div>
           <div class="closing-actions">
-            <a href="https://instagram.com/fnatix.id" target="_blank" rel="noopener noreferrer" class="btn btn-cyan btn-lg">
+            <a href="https://instagram.com/fnatix.id" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
               Follow @fnatix.id
             </a>
-            <button type="button" class="btn btn-ghost btn-lg" id="copyStoreLinkBtn">
+            <button type="button" class="btn btn-glass" id="copyStoreLinkBtn">
               Salin Link lynk.id/fnatyx
             </button>
           </div>
@@ -311,6 +314,6 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Flip.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollToPlugin.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" defer></script>
-  <script src="app.js?v=3" defer></script>
+  <script src="app.js?v=9" defer></script>
 </body>
 </html>

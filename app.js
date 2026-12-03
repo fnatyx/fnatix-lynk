@@ -92,7 +92,6 @@ const toastEl = document.getElementById('toast');
 const pageLoader = document.getElementById('pageLoader');
 const loaderBar = document.getElementById('loaderBar');
 const loaderPercent = document.getElementById('loaderPercent');
-const loaderFlash = document.getElementById('loaderFlash');
 
 const hasGSAP = typeof window.gsap !== 'undefined';
 const hasFlip = typeof window.Flip !== 'undefined';
@@ -179,7 +178,7 @@ function buildProductCards() {
               href="${item.url}"
               target="_blank"
               rel="noopener noreferrer"
-              class="btn ${item.featured ? 'btn-cyan' : 'btn-yellow'}"
+              class="btn ${item.featured ? 'btn-primary' : 'btn-glass'}"
             >
               ${item.featured ? 'Ambil Paket di Lynk.id' : 'Beli di Lynk.id'}
             </a>
@@ -323,7 +322,7 @@ function initGSAPAnimations() {
   };
 
   // Safety fallback so loader can never get stuck
-  const safetyTimer = setTimeout(dismissLoaderImmediate, 4000);
+  const safetyTimer = setTimeout(dismissLoaderImmediate, 4500);
 
   if (!hasGSAP) {
     runFallbackLoader(() => clearTimeout(safetyTimer));
@@ -338,60 +337,42 @@ function initGSAPAnimations() {
     }
 
     const counter = { val: 0 };
-    const outerSpin = window.gsap.to('.loader-ring-outer', {
+    const ringSpin = window.gsap.to('.loader-ring', {
       rotation: 360,
       transformOrigin: '50% 50%',
-      duration: 0.75,
+      duration: 0.9,
       repeat: -1,
       ease: 'none'
-    });
-    const innerSpin = window.gsap.to('.loader-ring-inner', {
-      rotation: -360,
-      transformOrigin: '50% 50%',
-      duration: 0.95,
-      repeat: -1,
-      ease: 'none'
-    });
-    const avatarPulse = window.gsap.to('.loader-avatar', {
-      scale: 1.08,
-      duration: 0.45,
-      repeat: -1,
-      yoyo: true,
-      ease: 'sine.inOut'
     });
 
     const loaderTl = window.gsap.timeline({
       onComplete: () => {
         clearTimeout(safetyTimer);
-        outerSpin.kill();
-        innerSpin.kill();
-        avatarPulse.kill();
+        if (ringSpin) ringSpin.kill();
         dismissLoaderImmediate();
         if (hasScrollTrigger) window.ScrollTrigger.refresh();
       }
     });
 
     loaderTl
-      .from('.loader-ring-wrap', { scale: 0.72, opacity: 0, duration: 0.35, ease: 'back.out(1.7)' }, 0)
-      .from('.loader-brand', { y: 10, opacity: 0, duration: 0.3, ease: 'power2.out' }, 0.08)
-      .to(loaderBar, { scaleX: 1, duration: 1.45, ease: 'power2.inOut' }, 0.15)
+      .from('.loader-ring-wrap', { scale: 0.9, opacity: 0, duration: 0.35, ease: 'power2.out' }, 0)
+      .from('.loader-brand', { y: 8, opacity: 0, duration: 0.3, ease: 'power2.out' }, 0.06)
+      .to(loaderBar, { scaleX: 1, duration: 1.65, ease: 'power2.inOut' }, 0.12)
       .to(
         counter,
         {
           val: 100,
-          duration: 1.45,
+          duration: 1.65,
           ease: 'power2.inOut',
           onUpdate: () => {
             if (loaderPercent) loaderPercent.textContent = `${Math.round(counter.val)}%`;
           }
         },
-        0.15
+        0.12
       )
-      .to(loaderFlash, { opacity: 0.3, duration: 0.08, ease: 'power1.out' })
-      .to(loaderFlash, { opacity: 0, duration: 0.18, ease: 'power1.in' })
-      .to('.loader-inner', { y: -18, opacity: 0, duration: 0.25, ease: 'power2.in' }, '-=0.1')
-      .to(pageLoader, { yPercent: -100, duration: 0.6, ease: 'power4.inOut' }, '-=0.12')
-      .add(runHeroIntro, '-=0.28');
+      .to('.loader-inner', { y: -12, opacity: 0, duration: 0.32, ease: 'power2.in' }, '+=0.15')
+      .to(pageLoader, { yPercent: -100, duration: 0.65, ease: 'power4.inOut' }, '-=0.14')
+      .add(runHeroIntro, '-=0.35');
   };
 
   startLoaderWithGSAP();
