@@ -6,78 +6,126 @@
 
 const PRODUCTS = [
   {
-    id: 'bundle-3in1',
+    id: 'bundle-3in1', group: 'edit-foto', featured: true,
     title: 'FNATIX Light Studio: Paket Lengkap 3 in 1 (72 Preset)',
-    category: 'light-studio',
-    categoryLabel: 'Paket Hemat 3-in-1',
-    badgeClass: 'is-bundle',
-    featured: true,
-    priceText: 'Rp 80.000',
-    comparePrice: 'Rp 95.000',
-    savingNote: 'Hemat Rp 15.000',
+    categoryLabel: 'Paket Hemat 3-in-1', badgeClass: 'is-bundle',
+    priceText: 'Rp 80.000', comparePrice: 'Rp 95.000', savingNote: 'Hemat Rp 15.000',
     image: 'https://cdn.lynkid.my.id/draft-products/21-11-2026/1795245627917_8149443.webp?width=800&quality=90',
     url: 'https://lynk.id/fnatyx/3xm99lenr13w',
-    description: 'Satu paket berisi total 72 preset yang menggabungkan AI Relight, Wedding, dan Graduation sekaligus. Lebih praktis dibanding beli satuan.'
+    description: 'Satu paket buat tiga kebutuhan foto sekaligus: Relight, Graduation, dan Wedding, total 72 preset siap pakai.',
+    fullDescription: [
+      'Mau ubah pencahayaan foto harian bisa, hias foto wisuda bisa, buat foto wedding lebih sinematik juga bisa, tanpa beli satu per satu.',
+      'Isi paket: Relight 40+ preset pencahayaan, Graduation 16 gaya dekorasi wisuda, Wedding 16 preset editorial dan film grading, plus panduan pemakaian PDF.',
+      'Lebih hemat Rp15.000 dibanding beli satuan. Sekali bayar, bisa dipakai berulang.',
+      'Dipakai melalui Gemini di akunmu sendiri dan wajib browser buat mengunduh hasil.'
+    ]
   },
   {
-    id: 'ai-relight',
-    title: 'AI Relight Gemini Edit Foto Sekali Klik',
-    category: 'light-studio',
-    categoryLabel: 'Light Studio',
-    badgeClass: '',
-    featured: false,
-    priceText: 'Rp 35.000',
-    comparePrice: '',
-    savingNote: '',
+    id: 'ai-relight', group: 'edit-foto', featured: false,
+    title: 'FNATIX Light Studio - Relight',
+    categoryLabel: 'Tools Edit Foto', badgeClass: '',
+    priceText: 'Rp 35.000', comparePrice: 'Rp 45.000', savingNote: '',
     image: 'https://cdn.lynkid.my.id/draft-products/27-11-2026/1795727952356_3511798.webp?width=800&quality=90',
     url: 'https://lynk.id/fnatyx/neq5j96dx972',
-    description: 'Atur ulang pencahayaan foto sekali klik di Gemini. Hasilnya natural tanpa mengubah karakter wajah.'
+    description: 'Ubah suasana cahaya foto jadi lebih sinematik dan estetik sekali klik, wajah tetap natural.',
+    fullDescription: [
+      'Foto bagus tapi pencahayaannya kurang hidup? Tinggal unggah foto, pilih preset, lalu unduh hasilnya. Cocok buat portrait, foto jalan-jalan, foto malam, konten media sosial, sampai foto produk.',
+      'Yang kamu dapatkan: 40+ preset pencahayaan (Direct Flash, Golden dan Senja, Studio dan Editorial, Neon dan Malam, Natural dan Siang, Retro dan Analog, Aesthetic Korea, Clean dan Editorial), pengaturan tambahan, fitur hapus objek, dan panduan PDF.',
+      'Sekali bayar, bisa dipakai berulang. Dipakai melalui Gemini di akunmu sendiri dan wajib browser buat mengunduh hasil.',
+      'Buat kamu yang malas ribet ngedit. Sekali klik, beres.'
+    ]
   },
   {
-    id: 'wedding-gemini',
-    title: 'WEDDING Gemini Edit Foto Sekali Klik',
-    category: 'light-studio',
-    categoryLabel: 'Light Studio',
-    badgeClass: '',
-    featured: false,
-    priceText: 'Rp 30.000',
-    comparePrice: '',
-    savingNote: '',
-    image: 'https://cdn.lynkid.my.id/draft-products/21-11-2026/1795213897603_1911777.webp?width=800&quality=90',
-    url: 'https://lynk.id/fnatyx/7dqpr6wy3d19',
-    description: 'Preset khusus foto wedding dan prewedding untuk pencahayaan yang rapi dan natural sekali klik.'
-  },
-  {
-    id: 'graduation-gemini',
-    title: 'Graduation Gemini Edit Foto Sekali Klik',
-    category: 'light-studio',
-    categoryLabel: 'Light Studio',
-    badgeClass: '',
-    featured: false,
-    priceText: 'Rp 30.000',
-    comparePrice: '',
-    savingNote: '',
+    id: 'graduation-gemini', group: 'edit-foto', featured: false,
+    title: 'FNATIX Light Studio - Graduation',
+    categoryLabel: 'Tools Edit Foto', badgeClass: '',
+    priceText: 'Rp 30.000', comparePrice: '', savingNote: '',
     image: 'https://cdn.lynkid.my.id/draft-products/19-11-2026/1795026371494_4432800.webp?width=800&quality=90',
     url: 'https://lynk.id/fnatyx/v5ej0p4e0zkv',
-    description: 'Preset edit foto wisuda agar pencahayaan potret tampak cerah, bersih, dan tetap natural.'
+    description: 'Hias foto wisuda dengan dekorasi estetik yang manis dan rapi, siap posting dan dicetak.',
+    fullDescription: [
+      'Momen wisuda cuma sekali, fotonya jangan biasa saja. Unggah foto wisudamu, pilih gaya dekorasi, lalu unduh hasilnya. Wajah dan orang di foto tetap jadi fokus utama.',
+      'Yang kamu dapatkan: 16 gaya dekorasi wisuda, ilustrasi bunga, pita, doodle, dan cincin cahaya, tema pastel lembut, plus panduan PDF.',
+      'Cocok buat foto wisuda sendiri, bareng teman dan keluarga, dan konten ucapan kelulusan. Sekali bayar, bisa dipakai berulang.',
+      'Dipakai melalui Gemini di akunmu sendiri dan wajib browser buat mengunduh hasil.'
+    ]
   },
   {
-    id: 'pop-lab-doodle',
+    id: 'wedding-gemini', group: 'edit-foto', featured: false,
+    title: 'FNATIX Light Studio - Wedding',
+    categoryLabel: 'Tools Edit Foto', badgeClass: '',
+    priceText: 'Rp 30.000', comparePrice: 'Rp 40.000', savingNote: '',
+    image: 'https://cdn.lynkid.my.id/draft-products/21-11-2026/1795213897603_1911777.webp?width=800&quality=90',
+    url: 'https://lynk.id/fnatyx/7dqpr6wy3d19',
+    description: 'Sentuhan pencahayaan editorial dan grading film buat foto wedding yang hangat, mewah, dan sinematik.',
+    fullDescription: [
+      'Tinggal unggah foto, pilih preset wedding, lalu unduh hasilnya. Cocok buat prewedding, akad, resepsi, sampai foto pasangan yang ingin dibuat lebih romantis.',
+      'Yang kamu dapatkan: 16 preset wedding, gaya editorial lighting, silk drape, film grading, sentuhan tipografi editorial, plus panduan PDF.',
+      'Sekali bayar, bisa dipakai berulang. Dipakai melalui Gemini di akunmu sendiri dan wajib browser buat mengunduh hasil.',
+      'Karena hari spesial pantas diabadikan dengan cahaya terbaik.'
+    ]
+  },
+  {
+    id: 'pop-lab-doodle', group: 'edit-foto', featured: false,
     title: 'FNATIX POP LAB: 3D Doodle & Stiker Sekali Klik',
-    category: 'pop-lab',
-    categoryLabel: 'POP LAB',
-    badgeClass: 'is-poplab',
-    featured: false,
-    priceText: 'Rp 25.000',
-    comparePrice: '',
-    savingNote: '',
+    categoryLabel: 'Tools Edit Foto', badgeClass: 'is-poplab',
+    priceText: 'Rp 25.000', comparePrice: 'Rp 35.000', savingNote: '',
     image: 'https://cdn.lynkid.my.id/draft-products/23-11-2026/1795397156920_1032246.webp?width=800&quality=90',
     url: 'https://lynk.id/fnatyx/40g2xk6jm6jm',
-    description: 'Ubah fotomu jadi gaya 3D doodle dan stiker lucu sekali klik. Cocok untuk konten seru dan stiker pribadi.'
+    description: 'Tambahkan stiker 3D, doodle, dan teks artistik yang nempel natural di foto, tanpa menggambar satu per satu.',
+    fullDescription: [
+      'Unggah foto, pilih preset stiker atau teks 3D, atur teks dan kepadatannya, lalu unduh hasilnya. Cocok buat foto anak, pasangan, produk, konten media sosial, dan story.',
+      'Yang kamu dapatkan: 26 preset siap pakai (16 stiker dan doodle 3D, 10 text art), teks custom sampai 24 karakter, pilihan kepadatan elemen, mode elemen di belakang objek, plus panduan PDF.',
+      'Sekali bayar, bisa dipakai berulang. Dipakai melalui Gemini di akunmu sendiri dan wajib browser buat mengunduh hasil.',
+      'Foto polos minggir dulu, sekarang waktunya foto kamu yang pop.'
+    ]
+  },
+  {
+    id: 'musenatix-pro', group: 'muse-ai', featured: true,
+    title: 'Musenatix Pro - Banyak Akun Muse, Satu Aplikasi',
+    categoryLabel: 'Tools Muse AI', badgeClass: 'is-bundle',
+    priceText: 'Rp 49.000', comparePrice: 'Rp 79.000', savingNote: '',
+    image: 'assets/musenatix-pro-lynk.webp', imagePosition: 'top',
+    url: 'https://lynk.id/fnatyx/654ykvgqxe2n',
+    description: 'Kelola banyak akun Muse dalam satu aplikasi Android, lengkap dengan Muse Talk buat tim AI kamu.',
+    fullDescription: [
+      'Satu aplikasi untuk banyak akun Muse, satu ruangan untuk tim AI kamu. Tiap slot akun terpisah, jadi login, konektor, dan Vault tidak nyampur ke slot lain.',
+      'Fitur Pro: Muse Talk (roomchat antar Muse, Stok Konten, Daftar Skill), Mode Auto Approve, Monitor sisa token dan status anggota, Broadcast, Floating Dock, wallpaper, dan update dalam aplikasi.',
+      'Aktivasi otomatis cocok email dan nomor WhatsApp pembelian Lynk, terikat satu perangkat. Sekali bayar.',
+      'Cocok buat yang menjalankan beberapa Muse sekaligus dan tidak mau ribet pindah-pindah akun.'
+    ]
+  },
+  {
+    id: 'roblox-mini', group: 'muse-ai', featured: false,
+    title: 'Skill Muse AI - Paket Roblox Shorts Mini',
+    categoryLabel: 'Skill Muse AI', badgeClass: '',
+    priceText: 'Rp 40.000', comparePrice: '', savingNote: '',
+    image: 'assets/roblox-mini.jpg',
+    url: 'https://lynk.id/fnatyx/8me3dojpg3z0',
+    description: 'Skill pengarahan Shorts Roblox plus template siap render, 5 karakter, dan 1 dunia kota Downtown.',
+    fullDescription: [
+      'Isi paket: skill pengarahan Shorts Roblox, template mini siap render, 5 karakter versi terbaru, pack rambut 5 gaya + 8 outfit, dan 1 dunia kota Downtown.',
+      'Gerakan dasar + ekspresi tempo cepat anti-slowmo, kamera sinematik + DOF close-up (latar blur, fokus ke muka) + caption.',
+      'Termasuk contoh cerita pendek dan panduan install & render.'
+    ]
+  },
+  {
+    id: 'roblox-plus', group: 'muse-ai', featured: false,
+    title: 'Skill Muse AI - Paket Roblox Shorts Plus',
+    categoryLabel: 'Skill Muse AI', badgeClass: '',
+    priceText: 'Rp 79.000', comparePrice: '', savingNote: '',
+    image: 'assets/roblox-plus.jpg',
+    url: 'https://lynk.id/fnatyx/09ej08d7v95j',
+    description: 'Semua isi Paket Mini, naik ke 10 karakter, 15 outfit, dan 2 dunia Downtown + perumahan Suburbs.',
+    fullDescription: [
+      'Isi paket: semua isi Paket Mini 40k, 10 karakter versi terbaru, pack rambut 10 gaya + 15 outfit, dan 2 dunia kota Downtown + perumahan Suburbs.',
+      'Gerakan + ekspresi lebih lengkap tempo cepat anti-slowmo, kamera sinematik + DOF close-up (latar blur, fokus ke muka) + caption.',
+      'Termasuk 3 contoh cerita pendek dan panduan install & render.'
+    ]
   }
 ];
 
-let activeCategory = 'all';
+let activeCategory = 'none';
 let toastTimer = null;
 
 const productGrid = document.getElementById('productGrid');
@@ -151,7 +199,7 @@ async function copyToClipboard(text, successMsg) {
 function buildProductCards() {
   productGrid.innerHTML = PRODUCTS.map(
     (item) => `
-      <article class="product-card ${item.featured ? 'is-featured' : ''}" data-category="${item.category}">
+      <article class="product-card ${item.featured ? 'is-featured' : ''}" data-category="${item.group}">
         <div class="product-thumb-wrap">
           <img
             src="${item.image}"
@@ -159,6 +207,7 @@ function buildProductCards() {
             width="600"
             height="600"
             loading="lazy"
+            ${item.imagePosition ? `style="object-position:${item.imagePosition}"` : ''}
             class="product-thumb"
           >
         </div>
@@ -169,9 +218,13 @@ function buildProductCards() {
           </div>
           <h3 class="product-title">${item.title}</h3>
           <p class="product-desc">${item.description}</p>
+          <details class="product-details">
+            <summary>Baca deskripsi lengkap</summary>
+            ${item.fullDescription.map((p) => `<p>${p}</p>`).join('')}
+          </details>
           <div class="product-footer">
             <div class="price-stack">
-              ${item.comparePrice ? `<span class="price-compare">Satuan: ${item.comparePrice}</span>` : ''}
+              ${item.comparePrice ? `<span class="price-compare">${item.comparePrice}</span>` : ''}
               <span class="product-price">${item.priceText}</span>
             </div>
             <a
@@ -475,6 +528,25 @@ menuToggle.addEventListener('click', () => {
   mobileMenu.hidden = isOpen;
   menuToggle.setAttribute('aria-expanded', String(!isOpen));
   menuToggle.setAttribute('aria-label', isOpen ? 'Buka menu navigasi' : 'Tutup menu navigasi');
+});
+
+
+const catalogSection = document.getElementById('etalase');
+function openCatalog(category) {
+  if (catalogSection) catalogSection.hidden = false;
+  ['info-malaysia','penutup'].forEach((id)=>{const s=document.getElementById(id); if(s) s.hidden=false;});
+  setCategory(category);
+  const target = document.getElementById('etalase');
+  if (target) target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+  if (hasScrollTrigger) window.ScrollTrigger.refresh();
+}
+document.querySelectorAll('[data-gate]').forEach((btn) => {
+  btn.addEventListener('click', () => openCatalog(btn.dataset.gate));
+});
+document.querySelectorAll('a[href="#etalase"]').forEach((link) => {
+  link.addEventListener('click', () => {
+    if (catalogSection && catalogSection.hidden) openCatalog('all');
+  });
 });
 
 // Boot
