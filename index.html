@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=9">
+  <link rel="stylesheet" href="styles.css?v=10">
 </head>
 <body>
   <!-- Sleek Studio Intro Loader -->
@@ -51,7 +51,7 @@
     </div>
   </div>
 
-  <a class="skip-link" href="#etalase">Langsung ke etalase produk</a>
+  <a class="skip-link" href="#pilihan">Langsung ke pilihan etalase</a>
 
   <!-- Fun Animated Studio Background Shapes -->
   <div class="fun-bg" aria-hidden="true">
@@ -73,7 +73,7 @@
   <!-- Sleek Floating Header -->
   <header class="site-header">
     <div class="container header-inner">
-      <a href="#top" class="brand js-scroll-link" aria-label="FNATIX ID Beranda">
+      <a href="index.html" class="brand" aria-label="FNATIX ID Beranda">
         <img
           src="https://cdn.lynkid.my.id/profile/17-11-2026/1794862962269_6806366.webp?width=180&quality=90"
           alt="Logo FNATIX ID"
@@ -88,8 +88,8 @@
       </a>
 
       <nav class="main-nav" aria-label="Navigasi utama">
-        <a href="#info-malaysia" class="js-scroll-link">Bayar Luar Negeri</a>
-        <a href="#etalase" class="js-scroll-link">Etalase Produk</a>
+        <a href="edit-foto.html">Tools Edit Foto</a>
+        <a href="muse-ai.html">Tools &amp; Skill Muse AI</a>
       </nav>
 
       <div class="header-actions">
@@ -132,8 +132,8 @@
     <!-- Mobile Navigation -->
     <div class="mobile-menu" id="mobileMenu" hidden>
       <nav class="mobile-nav" aria-label="Navigasi seluler">
-        <a href="#info-malaysia" class="mobile-link js-scroll-link">Info Bayar Luar Negeri (QRIS &amp; PayPal)</a>
-        <a href="#etalase" class="mobile-link js-scroll-link">Etalase Produk (8)</a>
+        <a href="edit-foto.html" class="mobile-link">Tools Edit Foto (5)</a>
+        <a href="muse-ai.html" class="mobile-link">Tools &amp; Skill Muse AI (3)</a>
         <div class="mobile-cta-row">
           <a href="https://instagram.com/fnatix.id" target="_blank" rel="noopener noreferrer" class="btn btn-glass">Instagram</a>
           <a href="https://lynk.id/fnatyx" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Buka Lynk.id</a>
@@ -144,7 +144,7 @@
 
   <main id="top">
     <!-- Pilihan awal: dua etalase -->
-    <section class="hero">
+    <section class="hero" id="pilihan">
       <div class="container hero-center">
         <h1 class="hero-title js-split-hero">
           Mau cari apa
@@ -152,147 +152,29 @@
         </h1>
         <p class="hero-desc js-hero-fade">
           Etalase resmi <strong>FNATIX ID</strong> (sejak 2019) di <strong>lynk.id/fnatyx</strong>.
-          Pilih dulu etalasenya, produknya langsung tampil di bawah.
+          Pilih dulu etalasenya, kamu langsung masuk ke halaman produknya.
         </p>
         <div class="gate-grid js-hero-fade" role="group" aria-label="Pilih etalase produk">
-          <button type="button" class="gate-card gate-foto" data-gate="edit-foto">
+          <a class="gate-card gate-foto" href="edit-foto.html">
             <span class="gate-icon" aria-hidden="true">
               <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
             </span>
             <span class="gate-title">Tools Edit Foto</span>
             <span class="gate-desc">Light Studio Relight, Graduation, Wedding, Paket 3 in 1, dan POP LAB. Edit foto sekali klik, harga mulai Rp25.000.</span>
             <span class="gate-meta">5 produk · Lihat etalase</span>
-          </button>
-          <button type="button" class="gate-card gate-muse" data-gate="muse-ai">
+          </a>
+          <a class="gate-card gate-muse" href="muse-ai.html">
             <span class="gate-icon" aria-hidden="true">
               <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"></path></svg>
             </span>
             <span class="gate-title">Tools &amp; Skill Muse AI</span>
             <span class="gate-desc">Musenatix Pro buat banyak akun Muse dalam satu aplikasi, plus Skill Muse AI Roblox Shorts Mini dan Plus.</span>
             <span class="gate-meta">3 produk · Lihat etalase</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- International & Malaysia Payment Banners -->
-    <section class="malaysia-section" id="info-malaysia" hidden aria-labelledby="malaysiaHeading">
-      <div class="container payment-stack">
-        <div class="malaysia-banner js-reveal-card">
-          <div class="malaysia-icon" aria-hidden="true">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
-              <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
-              <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
-              <path d="M14 14h3v3h-3z"></path>
-              <path d="M17 17h4v4h-4z"></path>
-              <path d="M14 21h1"></path>
-              <path d="M21 14v1"></path>
-            </svg>
-          </div>
-          <div class="malaysia-copy">
-            <h2 id="malaysiaHeading">Customer dari Malaysia? Boleh bayar terus guna QRIS di Lynk.id!</h2>
-            <p>
-              Pilih produk di bawah, lalu di halaman checkout <strong>lynk.id/fnatyx</strong> pilih metode pembayaran
-              <strong>QRIS</strong> dan scan menggunakan <strong>DuitNow QR</strong> (Touch 'n Go eWallet, Maybank MAE, CIMB OCTO, atau aplikasi bank Malaysia lain yang menyokong QRIS cross-border).
-            </p>
-          </div>
-          <a
-            href="https://lynk.id/fnatyx"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-glass malaysia-btn"
-          >
-            Bayar via QRIS
-          </a>
-        </div>
-
-        <div class="intl-banner js-reveal-card" lang="en" aria-labelledby="intlHeading">
-          <div class="intl-icon" aria-hidden="true">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"></circle>
-              <path d="M2 12h20"></path>
-              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-            </svg>
-          </div>
-          <div class="intl-copy">
-            <h2 id="intlHeading">International Buyer? Pay Directly via PayPal</h2>
-            <p>
-              Having trouble checking out from outside Indonesia? Send a DM to our Instagram <strong>@fnatix.id</strong> for fast, direct payment via <strong>PayPal</strong>.
-            </p>
-          </div>
-          <a
-            href="https://instagram.com/fnatix.id"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-glass malaysia-btn"
-          >
-            DM @fnatix.id for PayPal
           </a>
         </div>
       </div>
     </section>
 
-    <!-- Main Product Catalog -->
-    <section class="catalog-section" id="etalase" hidden aria-labelledby="catalogHeading">
-      <div class="container">
-        <div class="catalog-header">
-          <div>
-            <h2 id="catalogHeading" class="section-title">Etalase Produk FNATIX ID</h2>
-            <p class="section-sub">
-              Semua produk ada deskripsinya, klik Baca deskripsi lengkap. Checkout langsung di <strong>lynk.id/fnatyx</strong>.
-            </p>
-          </div>
-
-          <div class="filter-group" role="tablist" aria-label="Filter kategori produk">
-            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-category="all">
-              <span class="filter-pill-bg" id="filterPillBg" aria-hidden="true"></span>
-              <span class="filter-label">Semua <span class="count-pill">8</span></span>
-            </button>
-            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-category="edit-foto">
-              <span class="filter-label">Tools Edit Foto <span class="count-pill">5</span></span>
-            </button>
-            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-category="muse-ai">
-              <span class="filter-label">Tools &amp; Skill Muse AI <span class="count-pill">3</span></span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Product Grid (all 5 rendered for smooth GSAP Flip transitions) -->
-        <div class="product-grid" id="productGrid" aria-live="polite"></div>
-
-        <!-- Empty State -->
-        <div class="empty-state" id="emptyState" hidden>
-          <h3>Belum ada produk di kategori ini</h3>
-          <p>Tampilkan kembali semua produk di etalase FNATIX ID.</p>
-          <button type="button" class="btn btn-primary" id="resetFilterBtn">
-            Lihat Semua Produk
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Clean Redesigned Closing & Social Band -->
-    <section class="closing-section" id="penutup" hidden aria-labelledby="closingHeading">
-      <div class="container">
-        <div class="closing-card js-reveal-card">
-          <div class="closing-copy">
-            <h2 id="closingHeading">Mau lihat hasil edit lainnya sebelum beli?</h2>
-            <p>
-              Cek koleksi before-after Light Studio, POP LAB, dan info tools Muse AI langsung di Instagram resmi <strong>@fnatix.id</strong>.
-            </p>
-          </div>
-          <div class="closing-actions">
-            <a href="https://instagram.com/fnatix.id" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-              Follow @fnatix.id
-            </a>
-            <button type="button" class="btn btn-glass" id="copyStoreLinkBtn">
-              Salin Link lynk.id/fnatyx
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
   </main>
 
   <!-- Minimal Clean Footer (no confusing Login Member button) -->
@@ -308,7 +190,7 @@
         >
         <span class="footer-copy"><strong>FNATIX ID</strong> · Berpengalaman sejak 2019 · Checkout resmi via <a href="https://lynk.id/fnatyx" target="_blank" rel="noopener noreferrer">lynk.id/fnatyx</a></span>
       </div>
-      <a href="#top" class="footer-top-link js-scroll-link">Kembali ke atas</a>
+      <a href="index.html" class="footer-top-link">Kembali ke atas</a>
     </div>
   </footer>
 
@@ -321,6 +203,6 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Flip.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollToPlugin.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" defer></script>
-  <script src="app.js?v=10" defer></script>
+  <script src="app.js?v=11" defer></script>
 </body>
 </html>

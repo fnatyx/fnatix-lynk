@@ -1110,3 +1110,12 @@ button:disabled {
 
 .gate-card{text-align:left;align-items:flex-start}
 .catalog-section,.malaysia-section{scroll-margin-top:96px}
+
+/* Halaman terpisah: pilihan awal / edit foto / muse ai */
+.gate-card{text-decoration:none}
+.page-hero{padding-bottom:6px}
+.page-back{margin:0 0 14px;font-weight:800}
+.page-back a,.page-cross a{color:var(--cyan);text-decoration:none}
+.page-back a::before{content:'\2190  '}
+.page-cross{margin:6px 0 0;font-weight:800}
+.page-cross a::after{content:'  \2192'}

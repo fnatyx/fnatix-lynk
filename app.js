@@ -125,7 +125,8 @@ const PRODUCTS = [
   }
 ];
 
-let activeCategory = 'none';
+const pageGroup = document.body.dataset.page || null;
+let activeCategory = pageGroup || 'none';
 let toastTimer = null;
 
 const productGrid = document.getElementById('productGrid');
@@ -197,7 +198,9 @@ async function copyToClipboard(text, successMsg) {
 }
 
 function buildProductCards() {
-  productGrid.innerHTML = PRODUCTS.map(
+  if (!productGrid) return;
+  const items = pageGroup ? PRODUCTS.filter((p) => p.group === pageGroup) : PRODUCTS;
+  productGrid.innerHTML = items.map(
     (item) => `
       <article class="product-card ${item.featured ? 'is-featured' : ''}" data-category="${item.group}">
         <div class="product-thumb-wrap">
@@ -515,39 +518,21 @@ filterBtns.forEach((btn) => {
   });
 });
 
-resetFilterBtn.addEventListener('click', () => {
+resetFilterBtn && resetFilterBtn.addEventListener('click', () => {
   setCategory('all');
 });
 
-copyStoreLinkBtn.addEventListener('click', () => {
+copyStoreLinkBtn && copyStoreLinkBtn.addEventListener('click', () => {
   copyToClipboard('https://lynk.id/fnatyx', 'Link lynk.id/fnatyx berhasil disalin!');
 });
 
-menuToggle.addEventListener('click', () => {
+menuToggle && menuToggle.addEventListener('click', () => {
   const isOpen = !mobileMenu.hidden;
   mobileMenu.hidden = isOpen;
   menuToggle.setAttribute('aria-expanded', String(!isOpen));
   menuToggle.setAttribute('aria-label', isOpen ? 'Buka menu navigasi' : 'Tutup menu navigasi');
 });
 
-
-const catalogSection = document.getElementById('etalase');
-function openCatalog(category) {
-  if (catalogSection) catalogSection.hidden = false;
-  ['info-malaysia','penutup'].forEach((id)=>{const s=document.getElementById(id); if(s) s.hidden=false;});
-  setCategory(category);
-  const target = document.getElementById('etalase');
-  if (target) target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
-  if (hasScrollTrigger) window.ScrollTrigger.refresh();
-}
-document.querySelectorAll('[data-gate]').forEach((btn) => {
-  btn.addEventListener('click', () => openCatalog(btn.dataset.gate));
-});
-document.querySelectorAll('a[href="#etalase"]').forEach((link) => {
-  link.addEventListener('click', () => {
-    if (catalogSection && catalogSection.hidden) openCatalog('all');
-  });
-});
 
 // Boot
 buildProductCards();
