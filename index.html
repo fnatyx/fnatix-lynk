@@ -285,11 +285,25 @@
 
   /* ---------- maskot Muse: Jolly ---------- */
   .mascot{position:relative;display:block;pointer-events:none;user-select:none;flex:none}
-  .mascot-bob{position:relative;display:block;animation:mascotBob 3.4s ease-in-out infinite alternate;transform-origin:50% 82%}
+  .mascot-bob{position:relative;display:block;animation:mascotHop 1.5s ease-in-out infinite;transform-origin:50% 92%;will-change:transform}
   .mascot img{width:100%;height:auto;filter:drop-shadow(0 16px 20px rgba(0,0,0,.5)) drop-shadow(0 0 18px rgba(90,160,255,.18))}
-  @keyframes mascotBob{from{transform:translateY(3px) rotate(-1.6deg)}to{transform:translateY(-8px) rotate(1.6deg)}}
-  .mascot-shadow{position:absolute;left:16%;right:16%;bottom:-4%;height:7%;border-radius:50%;background:rgba(0,0,0,.55);filter:blur(5px);animation:mascotShadow 3.4s ease-in-out infinite alternate}
-  @keyframes mascotShadow{from{transform:scaleX(1);opacity:.85}to{transform:scaleX(.7);opacity:.45}}
+  /* Jolly melompat kecil terus: naik jelas, miring bergantian, squash saat mendarat */
+  @keyframes mascotHop{
+    0%{transform:translateY(0) rotate(0deg) scale(1.06,.9)}
+    12%{transform:translateY(-6px) rotate(-3deg) scale(.97,1.04)}
+    30%{transform:translateY(-26px) rotate(-6deg) scale(1,1)}
+    45%{transform:translateY(-30px) rotate(0deg) scale(1,1)}
+    60%{transform:translateY(-26px) rotate(6deg) scale(1,1)}
+    78%{transform:translateY(-6px) rotate(3deg) scale(.97,1.04)}
+    90%{transform:translateY(0) rotate(0deg) scale(1.08,.88)}
+    100%{transform:translateY(0) rotate(0deg) scale(1.06,.9)}
+  }
+  .mascot-shadow{position:absolute;left:14%;right:14%;bottom:-5%;height:7%;border-radius:50%;background:rgba(0,0,0,.6);filter:blur(5px);animation:mascotShadow 1.5s ease-in-out infinite;will-change:transform,opacity}
+  /* Bayangan mengecil dan memudar saat Jolly di udara, membesar saat mendarat */
+  @keyframes mascotShadow{
+    0%,90%,100%{transform:scaleX(1.1);opacity:.9}
+    45%{transform:scaleX(.55);opacity:.35}
+  }
   /* Jolly di kartu pemilihan Muse, melayang di depan sampul */
   .gate-mascot{position:absolute;left:50%;bottom:5%;width:clamp(92px,14.5vw,124px);transform:translateX(-50%);z-index:6}
   /* Jolly di kepala panel Muse AI */
