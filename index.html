@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="id">
 <head>
+<!-- etalase v20261218-1642 jolly-js -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
@@ -751,6 +752,61 @@
       document.body.removeChild(ta);
     }
   });
+
+  // Jolly bergerak pakai JavaScript tiap frame, bukan cuma animasi CSS,
+  // supaya tetap lompat walau perangkat mematikan animasi CSS
+  // (misalnya prefers-reduced-motion aktif). Owner memang minta bergerak.
+  var bobEls = document.querySelectorAll('.mascot-bob');
+  var shadowEls = document.querySelectorAll('.mascot-shadow');
+  bobEls.forEach(function(el){ el.style.animation = 'none'; });
+  shadowEls.forEach(function(el){ el.style.animation = 'none'; });
+
+  // [posisi loop, naik px, miring deg, lebar, tinggi] satu lompatan 1,5 detik:
+  // squash saat mendarat, melompat naik, miring kiri lalu kanan, mendarat lagi.
+  var hopKeys = [
+    [0,    0,  0, 1.06, 0.90],
+    [0.12, -6, -3, 0.97, 1.04],
+    [0.30, -26, -6, 1.00, 1.00],
+    [0.45, -30,  0, 1.00, 1.00],
+    [0.60, -26,  6, 1.00, 1.00],
+    [0.78, -6,  3, 0.97, 1.04],
+    [0.90,  0,  0, 1.08, 0.88],
+    [1,     0,  0, 1.06, 0.90]
+  ];
+  // Bayangan: [posisi loop, lebar, kepekatan], mengecil saat Jolly di udara.
+  var shadowKeys = [
+    [0,    1.10, 0.90],
+    [0.45, 0.55, 0.35],
+    [0.90, 1.10, 0.90],
+    [1,    1.10, 0.90]
+  ];
+  function sampleKeys(keys, p){
+    for(var i = 1; i < keys.length; i++){
+      if(p <= keys[i][0]){
+        var a = keys[i - 1], b = keys[i];
+        var t = (p - a[0]) / (b[0] - a[0]);
+        t = t * t * (3 - 2 * t);
+        var out = [];
+        for(var j = 1; j < a.length; j++) out.push(a[j] + (b[j] - a[j]) * t);
+        return out;
+      }
+    }
+    return keys[keys.length - 1].slice(1);
+  }
+  function mascotFrame(now){
+    var p = (now % 1500) / 1500;
+    var v = sampleKeys(hopKeys, p);
+    var transform = 'translateY(' + v[0].toFixed(2) + 'px) rotate(' + v[1].toFixed(2) +
+      'deg) scale(' + v[2].toFixed(3) + ',' + v[3].toFixed(3) + ')';
+    bobEls.forEach(function(el){ el.style.transform = transform; });
+    var s = sampleKeys(shadowKeys, p);
+    shadowEls.forEach(function(el){
+      el.style.transform = 'scaleX(' + s[0].toFixed(3) + ')';
+      el.style.opacity = s[1].toFixed(3);
+    });
+    requestAnimationFrame(mascotFrame);
+  }
+  if(bobEls.length) requestAnimationFrame(mascotFrame);
 })();
 </script>
 </body>
