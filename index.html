@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="id">
 <head>
-<!-- etalase v20261218-1648 jolly-sprite -->
+<!-- etalase v20261218-1930 mobile-pas -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
@@ -32,14 +32,21 @@
     --shadow-soft:0 16px 36px -16px rgba(0,0,0,.65);
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
+  /* Kunci geser samping di html dan body sekaligus: clip di body saja
+     masih bisa digeser di sebagian browser HP. clip (bukan hidden)
+     supaya header sticky tetap jalan. */
+  html{scroll-behavior:smooth;overflow-x:clip;overscroll-behavior-x:none}
   body{
     margin:0;background:var(--bg);color:var(--ink);
     font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
     font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;
-    overflow-x:clip;
+    overflow-x:clip;overscroll-behavior-x:none;max-width:100%;
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
   }
+  @supports not (overflow:clip){
+    html,body{overflow-x:hidden}
+  }
+  header,main,footer,#gate{max-width:100%}
   img{display:block;max-width:100%}
   a{color:inherit;cursor:pointer}
   button{font:inherit;cursor:pointer}
@@ -80,6 +87,11 @@
   @media(max-width:560px){
     .brand span{display:none}
     .header-actions .ig{display:none}
+    .brand b{font-size:17px;white-space:nowrap}
+    .header-actions .pill{padding:9px 15px;font-size:13.5px;white-space:nowrap}
+  }
+  @media(max-width:380px){
+    .header-in{flex-wrap:wrap;row-gap:2px;padding:10px 0}
   }
 
   /* ---------- hero ---------- */
@@ -108,15 +120,26 @@
 
   /* ---------- fan of cards ---------- */
   .fan{
+    --fan-w:clamp(138px,29vw,240px);
+    --fan-step:clamp(58px,15.5vw,172px);
     position:relative;height:clamp(300px,44vw,460px);margin-top:26px;
+  }
+  /* Di HP kipasnya dikecilkan biar kartu terluar yang miring tetap
+     utuh di dalam layar, bukan cuma kepotong di tepi. */
+  @media(max-width:640px){
+    .fan{
+      --fan-w:clamp(108px,33vw,148px);
+      --fan-step:clamp(38px,12.6vw,58px);
+      height:clamp(248px,62vw,320px);
+    }
   }
   .fan-card{
     --lift:0px;--straight:1;
     position:absolute;left:50%;top:34px;
-    width:clamp(138px,29vw,240px);aspect-ratio:.76;
-    margin-left:calc(clamp(138px,29vw,240px) / -2);
+    width:var(--fan-w);aspect-ratio:.76;
+    margin-left:calc(var(--fan-w) / -2);
     border-radius:22px;box-shadow:var(--shadow);
-    transform:translateX(calc(var(--dx) * clamp(58px,15.5vw,172px))) translateY(calc(var(--dy) + var(--lift))) rotate(calc(var(--r) * var(--straight)));
+    transform:translateX(calc(var(--dx) * var(--fan-step))) translateY(calc(var(--dy) + var(--lift))) rotate(calc(var(--r) * var(--straight)));
     transition:transform .45s cubic-bezier(.2,.8,.25,1.15);
     animation:fanIn 1s cubic-bezier(.2,.8,.25,1.1) backwards;
     animation-delay:calc(var(--i)*110ms + 650ms);
@@ -124,7 +147,7 @@
   }
   @keyframes fanIn{
     from{opacity:0;transform:translateX(0) translateY(56px) rotate(0deg) scale(.92)}
-    to{opacity:1;transform:translateX(calc(var(--dx) * clamp(58px,15.5vw,172px))) translateY(var(--dy)) rotate(var(--r))}
+    to{opacity:1;transform:translateX(calc(var(--dx) * var(--fan-step))) translateY(var(--dy)) rotate(var(--r))}
   }
   .fan-card:hover,.fan-card:focus-visible{--lift:-16px;--straight:0;z-index:30 !important}
   .fan-face{position:absolute;inset:0;border-radius:22px;overflow:hidden;padding:18px;display:flex;flex-direction:column;justify-content:flex-end}
@@ -307,7 +330,8 @@
   /* Jolly di kartu pemilihan Muse, melayang di depan sampul */
   .gate-mascot{position:absolute;left:50%;bottom:3%;width:clamp(118px,17vw,152px);transform:translateX(-50%);z-index:6}
   /* Jolly di kepala panel Muse AI */
-  .panel-title-row{display:flex;align-items:center;gap:20px}
+  .panel-title-row{display:flex;align-items:center;gap:20px;min-width:0}
+  .panel-title-row>div{min-width:0}
   .panel-mascot{width:clamp(96px,13vw,124px);margin-bottom:4px}
   @media(max-width:560px){.panel-title-row{gap:12px}.panel-mascot{width:88px}}
 
